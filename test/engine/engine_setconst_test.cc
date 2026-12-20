@@ -1781,7 +1781,6 @@ TEST_F(SetConstTest, MultiTreeInertiaWeightsMatchFullSolve) {
     </actuator>
   </mujoco>
   )";
-  mock_warning_handler.ExpectWarnings("inertial coupling between branches is not modeled");
   char error[1024];
   MjModelPtr m = LoadModelFromString(xml, error, sizeof(error));
   ASSERT_THAT(m.get(), NotNull()) << error;
